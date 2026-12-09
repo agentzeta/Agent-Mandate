@@ -16,6 +16,8 @@ Agent Mandate is not a wallet, card or payment rail. It is a reference mandate l
 
 [**Open the interactive demo**](https://agentzeta.github.io/Agent-Mandate/) · [Protocol](docs/PROTOCOL.md) · [Investor brief](docs/INVESTOR_BRIEF.md)
 
+Current release: **v0.1 reference mandate engine and interactive payment simulation**.
+
 ## One line and one number
 
 > Agent Mandate proves what a human authorised and constrains an agent to spend inside it; **30 automated tests** cover altered payees, category laundering, overspend, replay, revocation, unresolved outcomes, disputes and audit tampering.
