@@ -1,5 +1,8 @@
 # Agent Mandate
 
+[![tests](https://github.com/agentzeta/Agent-Mandate/actions/workflows/tests.yml/badge.svg)](https://github.com/agentzeta/Agent-Mandate/actions/workflows/tests.yml)
+[![pages](https://github.com/agentzeta/Agent-Mandate/actions/workflows/pages.yml/badge.svg)](https://github.com/agentzeta/Agent-Mandate/actions/workflows/pages.yml)
+
 **Human intent, enforceable at the moment an AI agent pays.**
 
 Agent Mandate is not a wallet, card or payment rail. It is a reference mandate layer that answers six questions before and after an agent payment:
