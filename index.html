@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Human-authorised spending mandates and evidence receipts for AI agents.">
+  <title>Agent Mandate — authority before agent payment</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <nav class="nav shell">
+    <a class="brand" href="#top" aria-label="Agent Mandate home"><span class="mark">AM</span> Agent Mandate</a>
+    <div class="navlinks">
+      <a href="#product">Product</a><a href="#demo">Demo</a><a href="#receipt">Evidence</a>
+      <a class="navcta" href="https://github.com/agentzeta/Agent-Mandate">View code ↗</a>
+    </div>
+  </nav>
+
+  <main id="top">
+    <header class="hero shell">
+      <div>
+        <div class="kicker"><span></span> intent infrastructure for agent payments</div>
+        <h1>The proof of permission before an AI agent pays.</h1>
+        <p class="lede">Not a wallet. Not another rail. Agent Mandate converts human intent into enforceable payment boundaries—and produces the evidence when something goes wrong.</p>
+        <div class="heroactions">
+          <a class="button primary" href="#demo">Run the mandate demo</a>
+          <a class="button secondary" href="docs/PROTOCOL.md">Read the protocol</a>
+        </div>
+        <p class="boundary">Reference prototype · Synthetic payments · No custody or production identity claims</p>
+      </div>
+      <div class="herofigure" aria-label="Mandate card">
+        <div class="halo"></div>
+        <div class="passport">
+          <div class="passporthead"><span>HUMAN MANDATE</span><span class="live">ACTIVE</span></div>
+          <div class="agentline"><span class="agenticon">◎</span><div><small>Authorised agent</small><strong>procurement-agent-v1</strong></div></div>
+          <div class="purpose"><small>Purpose</small><strong>Buy approved inference capacity</strong></div>
+          <div class="limits">
+            <div><small>Per payment</small><strong>$2,500</strong></div>
+            <div><small>Total</small><strong>$10,000</strong></div>
+          </div>
+          <div class="scope"><span>compute-acme</span><span>storage-co</span><span>cloud-compute</span></div>
+          <div class="digest">SHA-256 · <span id="heroDigest">9bc7…41e2</span></div>
+        </div>
+      </div>
+    </header>
+
+    <section class="ticker" aria-label="Product properties"><div class="tickertrack">
+      <span>HUMAN INTENT</span><i></i><span>AGENT IDENTITY</span><i></i><span>SPEND LIMITS</span><i></i><span>REVOCATION</span><i></i><span>RECEIPTS</span><i></i><span>DISPUTES</span>
+    </div></section>
+
+    <section class="shell section" id="product">
+      <div class="sectiontitle"><span>01 / THE MISSING LAYER</span><h2>Rails know that money moved.<br>Mandates prove why it was allowed.</h2></div>
+      <div class="three">
+        <article><b>Before</b><h3>Human-readable authority</h3><p>Bind one agent to a specific purpose, beneficiary set, merchant category, currency, duration and budget.</p></article>
+        <article><b>During</b><h3>Deterministic admission</h3><p>Check the exact request, reserve exposure and reject altered intent, replay, stale authority or overspend before dispatch.</p></article>
+        <article><b>After</b><h3>Evidence and disputes</h3><p>Keep outcomes unresolved until the provider speaks, then bind the observation and any dispute to the original mandate.</p></article>
+      </div>
+    </section>
+
+    <section class="demo section" id="demo">
+      <div class="shell">
+        <div class="sectiontitle inverse"><span>02 / LIVE REFERENCE DEMO</span><h2>Set the mandate. Let the agent try.</h2><p>This browser simulation mirrors the public Python rules and moves no money.</p></div>
+        <div class="console">
+          <aside class="builder">
+            <div class="panelhead"><span>Mandate builder</span><span class="step">HUMAN</span></div>
+            <label>Purpose<input id="purpose" value="Buy approved inference capacity"></label>
+            <div class="twocol"><label>Per payment ($)<input id="perLimit" type="number" value="2500"></label><label>Total budget ($)<input id="totalLimit" type="number" value="10000"></label></div>
+            <label>Approved beneficiaries<input id="beneficiaries" value="compute-acme, storage-co"></label>
+            <label>Merchant categories<input id="categories" value="cloud-compute, storage"></label>
+            <button class="button primary full" id="issue">Issue human mandate</button>
+            <div class="mandateStatus" id="mandateStatus">No active mandate</div>
+          </aside>
+
+          <section class="agentpanel">
+            <div class="panelhead"><span>Agent payment request</span><span class="step agent">AGENT</span></div>
+            <div class="twocol"><label>Beneficiary<input id="payee" value="compute-acme"></label><label>Amount ($)<input id="amount" type="number" value="2000"></label></div>
+            <div class="twocol"><label>Category<select id="category"><option>cloud-compute</option><option>storage</option><option>gift-card</option><option>travel</option></select></label><label>Request purpose<input id="requestPurpose" value="Buy approved inference capacity"></label></div>
+            <div class="actions">
+              <button class="button primary" id="attempt">Attempt payment</button>
+              <button class="button ghost" id="attack">Simulate payee attack</button>
+              <button class="button ghost" id="overspend">Simulate overspend</button>
+              <button class="button danger" id="revoke">Revoke</button>
+            </div>
+            <div class="decision neutral" id="decision"><span class="decisionicon">·</span><div><strong>Awaiting a request</strong><p>Issue a human mandate, then let the agent attempt a payment.</p></div></div>
+            <div class="meters">
+              <div><span><b>Spent</b><em id="spentLabel">$0 / $10,000</em></span><div class="meter"><i id="spentMeter"></i></div></div>
+              <div><span><b>Reserved</b><em id="reservedLabel">$0 unresolved</em></span><div class="meter reserve"><i id="reserveMeter"></i></div></div>
+            </div>
+          </section>
+
+          <aside class="trail">
+            <div class="panelhead"><span>Evidence trail</span><button id="reset">Reset</button></div>
+            <div id="events" class="events"><div class="empty">Events appear here.</div></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell section" id="receipt">
+      <div class="sectiontitle"><span>03 / PORTABLE EVIDENCE</span><h2>A receipt for authority,<br>not merely settlement.</h2></div>
+      <div class="receiptgrid">
+        <div class="receiptcard">
+          <div class="receiptTop"><span>DECISION RECEIPT</span><span id="receiptState">NO DECISION</span></div>
+          <dl>
+            <div><dt>Mandate</dt><dd id="rMandate">—</dd></div><div><dt>Agent</dt><dd>procurement-agent-v1</dd></div>
+            <div><dt>Request digest</dt><dd id="rDigest">—</dd></div><div><dt>Decision</dt><dd id="rDecision">—</dd></div>
+            <div><dt>Policy</dt><dd>agent-mandate/0.1</dd></div><div><dt>Outcome</dt><dd id="rOutcome">—</dd></div>
+          </dl>
+          <div class="receiptActions"><button class="mini" id="confirm">Provider: confirm</button><button class="mini" id="fail">Provider: fail</button><button class="mini" id="dispute">Open dispute</button><button class="mini" id="download">Download JSON</button></div>
+        </div>
+        <div class="claims">
+          <h3>What the packet can establish</h3>
+          <ul><li>Which mandate and policy were evaluated</li><li>Whether the request was inside its limits</li><li>Which amount was reserved at dispatch</li><li>What outcome the named adapter reported</li><li>Whether a dispute was opened in time</li></ul>
+          <h3>What it cannot establish alone</h3>
+          <ul class="mutedlist"><li>Real-world human or agent identity</li><li>Completeness of external evidence</li><li>Legal liability or entitlement to reversal</li><li>That another path could not bypass the gate</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell proof section">
+      <div><strong>30</strong><span>automated tests</span></div><div><strong>8</strong><span>core invariants</span></div><div><strong>0</strong><span>payment rails replaced</span></div><div><strong>1</strong><span>portable mandate layer</span></div>
+    </section>
+  </main>
+
+  <footer class="footer shell"><div><span class="mark">AM</span><strong>Agent Mandate</strong><p>Authority before agent payment.</p></div><div><a href="https://github.com/agentzeta/Agent-Mandate">GitHub</a><a href="docs/INVESTOR_BRIEF.md">Investor brief</a><a href="mailto:frontierstack@proton.me">Contact</a></div></footer>
+  <script src="app.js"></script>
+</body>
+</html>
+
